@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "./design-system/tokens.css";
+@import "./design-system/styles.css";
+
+:root[data-theme="dark"] {
+  --color-background: #051f20;
+  --color-foreground: #daf1de;
+  --color-card: #235347;
+  --color-card-foreground: #daf1de;
+  --color-primary: #daf1de;
+  --color-primary-foreground: #051f20;
+  --color-secondary: #8eb69b;
+  --color-secondary-foreground: #051f20;
+  --color-surface: #163832;
+  --color-accent: #235347;
+  --color-accent-foreground: #daf1de;
+  --color-muted: rgba(142, 182, 155, 0.12);
+  --color-muted-foreground: rgba(218, 241, 222, 0.72);
+  --color-destructive: #d46b62;
+  --color-destructive-foreground: #fff5f3;
+  --color-success: #7fc49c;
+  --color-warning: #e0bf7a;
+  --color-info: #6ba3c4;
+  --color-border: rgba(218, 241, 222, 0.12);
+  --color-input: rgba(218, 241, 222, 0.16);
+  --color-ring: rgba(142, 182, 155, 0.32);
+  --color-shell: #031112;
+  --color-shell-foreground: #daf1de;
+  --color-shell-muted: rgba(218, 241, 222, 0.68);
+  --color-card-elevated: #163832;
+  --color-card-elevated-foreground: #daf1de;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 18px 45px rgba(0, 0, 0, 0.3);
+  --gradient-page: radial-gradient(circle at top left, rgba(142, 182, 155, 0.16), transparent 42%),
+    linear-gradient(180deg, #092223 0%, #051f20 100%);
+  --gradient-card: linear-gradient(180deg, rgba(22, 56, 50, 0.92) 0%, rgba(11, 43, 38, 0.78) 100%);
+  --gradient-surface: linear-gradient(180deg, #031112 0%, #051f20 100%);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--color-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--gradient-page);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(142, 182, 155, 0.45);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(35, 83, 71, 0.45);
+  outline-offset: 2px;
+}
+
+a {
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+body[data-offline="true"]::before {
+  content: "You are offline. Some actions may be unavailable.";
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  padding: 0.625rem 1rem;
+  background: rgba(157, 60, 53, 0.95);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Legacy utility aliases — prefer design-system classes in new code */
+.glass-panel {
+  background: var(--gradient-card);
+  backdrop-filter: blur(18px);
+}
+
+.shell-gradient {
+  background: var(--gradient-surface);
+}
+
+.page-transition {
+  /* Route transitions handled by Framer Motion PageTransition */
+}
+
+.card-hover {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 43, 38, 0.05) 0%,
+    rgba(142, 182, 155, 0.16) 50%,
+    rgba(11, 43, 38, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: ds-shimmer 1.3s ease-in-out infinite;
+}
+
+@keyframes discovery-import-fly {
+  0% {
+    opacity: 0;
+    transform: translate(-18px, -22px) scale(0.8);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, 18px) scale(1);
+  }
+}
+
+.discovery-import-fly {
+  animation: discovery-import-fly 1.2s ease-in-out infinite;
+}
+
+.discovery-import-fly-delay {
+  animation-delay: 0.45s;
+}
+
+.discovery-import-active {
+  animation: pageFade 220ms ease-out;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.discovery-import-success {
+  animation: pageFade 280ms ease-out;
+}
+
+/* AI Reports — Notion-style workspace */
+.report-workspace .report-canvas {
+  animation: pageFade 240ms ease-out;
+}
+
+.report-section-active {
+  outline: 2px solid rgba(142, 182, 155, 0.35);
+  outline-offset: 6px;
+  border-radius: var(--radius-lg);
+}
+
+.report-document-viewer {
+  font-family: var(--font-sans, Inter, system-ui, sans-serif);
+}
+
+.report-editor textarea,
+.report-editor input {
+  caret-color: var(--color-primary);
+}
+
+.prose-report strong {
+  font-weight: 600;
+  color: var(--color-foreground);
+}
+
+.prose-report hr {
+  margin: 1.5rem 0;
+  border-color: rgba(11, 43, 38, 0.1);
+}

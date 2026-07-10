@@ -1,0 +1,82 @@
+/**
+ * InsightForge AI Design System — CSS Custom Properties & Tailwind Theme
+ *
+ * Palette:
+ *   Primary    #051F20
+ *   Secondary  #0B2B26
+ *   Surface    #163832
+ *   Card       #235347
+ *   Accent     #8EB69B
+ *   Background #DAF1DE
+ */
+
+@theme inline {
+  /* Brand palette — Tailwind utilities: bg-primary, text-accent, etc. */
+  --color-primary: #051f20;
+  --color-secondary: #0b2b26;
+  --color-surface: #163832;
+  --color-card: #235347;
+  --color-accent: #8eb69b;
+  --color-background: #daf1de;
+
+  /* Semantic aliases */
+  --color-foreground: #051f20;
+  --color-card-foreground: #051f20;
+  --color-primary-foreground: #daf1de;
+  --color-secondary-foreground: #daf1de;
+  --color-accent-foreground: #051f20;
+  --color-muted: rgba(142, 182, 155, 0.18);
+  --color-muted-foreground: rgba(5, 31, 32, 0.72);
+  --color-destructive: #9d3c35;
+  --color-destructive-foreground: #f7f4f1;
+  --color-success: #3e7a60;
+  --color-success-foreground: #daf1de;
+  --color-warning: #b58a3c;
+  --color-warning-foreground: #051f20;
+  --color-info: #3b6e8f;
+  --color-info-foreground: #daf1de;
+  --color-border: rgba(11, 43, 38, 0.12);
+  --color-input: rgba(11, 43, 38, 0.14);
+  --color-ring: rgba(35, 83, 71, 0.35);
+
+  /* Shell / elevated surfaces */
+  --color-shell: #163832;
+  --color-shell-foreground: #daf1de;
+  --color-shell-muted: rgba(218, 241, 222, 0.72);
+  --color-card-elevated: #235347;
+  --color-card-elevated-foreground: #daf1de;
+
+  /* Border radius scale */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* Shadow scale */
+  --shadow-xs: 0 1px 2px rgba(5, 31, 32, 0.05);
+  --shadow-sm: 0 4px 12px rgba(5, 31, 32, 0.06);
+  --shadow-md: 0 10px 30px rgba(5, 31, 32, 0.08);
+  --shadow-lg: 0 18px 45px rgba(5, 31, 32, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(142, 182, 155, 0.35);
+
+  /* Legacy aliases (backward compat) */
+  --shadow-soft: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
+  --color-card-strong: #235347;
+
+  /* Gradients */
+  --gradient-page: radial-gradient(circle at top left, rgba(142, 182, 155, 0.28), transparent 42%),
+    linear-gradient(180deg, #eef9ef 0%, #daf1de 100%);
+  --gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.65) 100%);
+  --gradient-surface: linear-gradient(180deg, #163832 0%, #0b2b26 100%);
+  --gradient-shell: var(--gradient-surface);
+
+  /* Spacing tokens */
+  --spacing-card: 1.5rem;
+  --spacing-section: 2rem;
+  --spacing-page: 2rem;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
